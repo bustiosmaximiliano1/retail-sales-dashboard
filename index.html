@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Retail Sales Insights Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Retail Sales Insights Dashboard</h1>
+      <p>Sales data from Facil Virtual</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Upload Sales Data</h2>
+        <input type="file" id="csv-file" accept=".csv" />
+      </section>
+      <section class="cards">
+        <div class="card">
+          <h2>Total Revenue</h2>
+          <p id="total-revenue">$0</p>
+        </div>
+
+        <div class="card">
+          <h2>Total Profit</h2>
+          <p id="total-profit">$0</p>
+        </div>
+
+        <div class="card">
+          <h2>Units Sold</h2>
+          <p id="total-units">0</p>
+        </div>
+
+        <div class="card">
+          <h2>Products</h2>
+          <p id="total-products">0</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Top Selling Products</h2>
+
+        <canvas id="topProductsChart"></canvas>
+      </section>
+
+      <section>
+        <h2>Most Profitable Products</h2>
+
+        <canvas id="profitChart"></canvas>
+      </section>
+
+      <section>
+        <h2>Product Performance Table</h2>
+        <input
+          type="text"
+          id="product-search"
+          placeholder="Search product..."
+        />
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity Sold</th>
+              <th>Revenue</th>
+              <th>Cost</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody id="product-table-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
