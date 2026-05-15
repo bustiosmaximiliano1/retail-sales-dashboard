@@ -15,7 +15,13 @@
     <main>
       <section>
         <h2>Upload Sales Data</h2>
-        <input type="file" id="csv-file" accept=".csv" />
+
+        <div id="upload-area">
+          <p>Drag & Drop CSV File Here</p>
+          <p>or click to upload</p>
+
+          <input type="file" id="csv-file" accept=".csv" hidden />
+        </div>
       </section>
       <section class="cards">
         <div class="card">

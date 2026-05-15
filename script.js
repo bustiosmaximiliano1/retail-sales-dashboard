@@ -1,5 +1,8 @@
 let salesData = [];
 
+const uploadArea = document.querySelector("#upload-area");
+const fileInput = document.querySelector("#csv-file");
+
 function cleanNumber(value) {
   if (!value) return 0;
 
@@ -157,52 +160,86 @@ function updateDashboard(data) {
   displayProfitChart(data);
 }
 
-document
-  .querySelector("#csv-file")
-  .addEventListener("change", function (event) {
-    const file = event.target.files[0];
+fileInput.addEventListener("change", function (event) {
+  const file = event.target.files[0];
 
-    if (!file) return;
+  if (file) {
+    handleCSVFile(file);
+  }
+});
 
-    Papa.parse(file, {
-      header: false,
-      skipEmptyLines: true,
-      complete: function (results) {
-        const rows = results.data;
+function handleCSVFile(file) {
+  Papa.parse(file, {
+    header: false,
+    skipEmptyLines: true,
+    complete: function (results) {
+      const rows = results.data;
 
-        const headerIndex = rows.findIndex(
-          (row) => row.includes("Código") || row.includes("Codigo"),
+      const headerIndex = rows.findIndex(
+        (row) => row.includes("Código") || row.includes("Codigo"),
+      );
+
+      if (headerIndex === -1) {
+        alert(
+          "Could not find the expected CSV headers. Please upload a valid Facil Virtual sales report.",
         );
+        return;
+      }
 
-        const dataRows = rows.slice(headerIndex + 1);
+      const dataRows = rows.slice(headerIndex + 1);
 
-        salesData = dataRows
-          .map((row) => {
-            return {
-              code: row[0] || "",
-              product: row[1] || "",
-              quantity: cleanNumber(row[2]),
-              revenue: cleanNumber(row[3]),
-              cost: cleanNumber(row[4]),
-              profit: cleanNumber(row[5]),
-            };
-          })
-          .filter((item) => item.product !== "");
+      salesData = dataRows
+        .map((row) => {
+          return {
+            code: row[0] || "",
+            product: row[1] || "",
+            quantity: cleanNumber(row[2]),
+            revenue: cleanNumber(row[3]),
+            cost: cleanNumber(row[4]),
+            profit: cleanNumber(row[5]),
+          };
+        })
+        .filter((item) => item.product !== "");
 
-        updateDashboard(salesData);
-        console.log(salesData);
-      },
-    });
+      productSearch.value = "";
+      updateDashboard(salesData);
+    },
   });
+}
 
-document
-  .querySelector("#product-search")
-  .addEventListener("input", function (event) {
-    const searchText = event.target.value.toLowerCase();
+uploadArea.addEventListener("click", () => {
+  fileInput.click();
+});
 
-    const filteredData = salesData.filter((item) =>
-      item.product.toLowerCase().includes(searchText),
-    );
+uploadArea.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  uploadArea.classList.add("dragover");
+});
 
-    updateDashboard(filteredData);
-  });
+uploadArea.addEventListener("dragleave", () => {
+  uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", (event) => {
+  event.preventDefault();
+
+  uploadArea.classList.remove("dragover");
+
+  const file = event.dataTransfer.files[0];
+
+  if (file) {
+    handleCSVFile(file);
+  }
+});
+
+const productSearch = document.querySelector("#product-search");
+
+productSearch.addEventListener("input", function (event) {
+  const searchText = event.target.value.toLowerCase();
+
+  const filteredData = salesData.filter((item) =>
+    item.product.toLowerCase().includes(searchText),
+  );
+
+  updateDashboard(filteredData);
+});
